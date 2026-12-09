@@ -42,18 +42,20 @@ The database is the file `stocksense.db` in the working directory. Set `STOCKSEN
 
 ## Dashboard
 
-Open <http://localhost:8000/dashboard> after starting the server. It talks to the same API and lets you:
+Open <http://localhost:8000/dashboard> after starting the server. It is a simple, one-task-per-page view of the same API. Use the sidebar (bottom bar on phones) to switch pages:
 
-- view stock per product and warehouse (on hand, reserved, available), with filters
-- see low-stock alerts
-- create products and warehouses
-- record incoming, outgoing and adjustment movements and view recent history
-- reserve stock (several items, optional idempotency key) and cancel active reservations
-- transfer stock between warehouses
+| Page | What you can do |
+|---|---|
+| Overview | Summary cards (products, warehouses, units in stock, low-stock items), what is running low, quick actions, latest activity |
+| Stock | Stock per product and warehouse (in stock, reserved, available) with a level bar. Search by product and filter by warehouse |
+| Reserve | Reserve stock for an order (several items, optional idempotency key under "Advanced"), and cancel active reservations |
+| Transfer | Move stock between warehouses. Shows how much can be moved |
+| Movements | Record stock in, stock out or a correction, and read the history |
+| Add New | Create a product or a warehouse |
 
-Success and error messages from the API (for example "insufficient available stock ...") appear as notices at the top right. Run `python seed_data.py` first to have sample data to look at.
+Success and error messages from the API (for example "insufficient available stock ...") appear as notices in the top-right corner. Run `python seed_data.py` first to have sample data to look at.
 
-The files are in `app/static/dashboard/` (`index.html`, `style.css`, `app.js`).
+The files are plain HTML, CSS and JavaScript in `app/static/dashboard/` (`index.html`, `style.css`, `app.js`). There is no build step.
 
 ## Test
 

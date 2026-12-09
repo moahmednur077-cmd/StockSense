@@ -3,131 +3,226 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>StockSense Dashboard</title>
+  <title>StockSense</title>
   <link rel="stylesheet" href="/dashboard/assets/style.css">
 </head>
 <body>
-  <header>
-    <h1>StockSense</h1>
-    <nav>
-      <a href="#alerts">Alerts</a>
-      <a href="#stock">Stock</a>
-      <a href="#catalog">Create</a>
-      <a href="#movements">Movements</a>
-      <a href="#reservations">Reservations</a>
-      <a href="#transfers">Transfers</a>
-      <a href="/docs" target="_blank" rel="noopener">API docs</a>
+  <!-- Icon set (stroke icons), referenced with <use href="#i-name"> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
+      <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol>
+      <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></symbol>
+      <symbol id="i-transfer" viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></symbol>
+      <symbol id="i-warehouse" viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-7h6v7"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+    </defs>
+  </svg>
+
+  <aside class="sidebar">
+    <div class="brand"><span class="logo"><svg class="icon"><use href="#i-box"/></svg></span><span class="brand-name">StockSense</span></div>
+    <nav id="nav">
+      <a href="#/overview" data-view="overview"><svg class="icon"><use href="#i-home"/></svg><span>Overview</span></a>
+      <a href="#/stock" data-view="stock"><svg class="icon"><use href="#i-box"/></svg><span>Stock</span></a>
+      <a href="#/reserve" data-view="reserve"><svg class="icon"><use href="#i-cart"/></svg><span>Reserve</span></a>
+      <a href="#/transfer" data-view="transfer"><svg class="icon"><use href="#i-transfer"/></svg><span>Transfer</span></a>
+      <a href="#/movements" data-view="movements"><svg class="icon"><use href="#i-list"/></svg><span>Movements</span></a>
+      <a href="#/new" data-view="new"><svg class="icon"><use href="#i-plus"/></svg><span>Add New</span></a>
     </nav>
-  </header>
+    <a class="docs-link" href="/docs" target="_blank" rel="noopener">API docs</a>
+  </aside>
 
   <div id="messages" aria-live="polite"></div>
 
   <main>
-    <section id="alerts">
-      <h2>Low-stock alerts <button type="button" class="link" data-refresh>Refresh</button></h2>
-      <div id="alerts-body"></div>
-    </section>
+    <!-- ============ OVERVIEW ============ -->
+    <section class="view" data-view="overview">
+      <header class="page-head">
+        <h1>Overview</h1>
+        <p>A quick look at your inventory right now.</p>
+      </header>
 
-    <section id="stock">
-      <h2>Stock levels</h2>
-      <div class="filters">
-        <label>Product <select id="filter-product"></select></label>
-        <label>Warehouse <select id="filter-warehouse"></select></label>
+      <div class="stat-grid">
+        <div class="stat"><span class="stat-icon"><svg class="icon"><use href="#i-box"/></svg></span>
+          <div><div class="stat-value" id="stat-products">–</div><div class="stat-label">Total products</div></div></div>
+        <div class="stat"><span class="stat-icon"><svg class="icon"><use href="#i-warehouse"/></svg></span>
+          <div><div class="stat-value" id="stat-warehouses">–</div><div class="stat-label">Total warehouses</div></div></div>
+        <div class="stat"><span class="stat-icon"><svg class="icon"><use href="#i-layers"/></svg></span>
+          <div><div class="stat-value" id="stat-units">–</div><div class="stat-label">Units in stock</div></div></div>
+        <div class="stat" id="stat-low-card"><span class="stat-icon"><svg class="icon"><use href="#i-alert"/></svg></span>
+          <div><div class="stat-value" id="stat-low">–</div><div class="stat-label">Low-stock items</div></div></div>
       </div>
-      <div class="table-wrap">
-        <table id="stock-table">
-          <thead><tr><th>Product</th><th>Warehouse</th><th class="num">On hand</th>
-            <th class="num">Reserved</th><th class="num">Available</th><th>Status</th></tr></thead>
-          <tbody></tbody>
-        </table>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Running low</h2>
+          <div id="alerts-body"></div>
+        </div>
+        <div class="card">
+          <h2>What would you like to do?</h2>
+          <div class="quick">
+            <a class="quick-btn" href="#/movements" data-preset="incoming"><svg class="icon"><use href="#i-down"/></svg>Receive stock</a>
+            <a class="quick-btn" href="#/reserve"><svg class="icon"><use href="#i-cart"/></svg>Reserve for an order</a>
+            <a class="quick-btn" href="#/transfer"><svg class="icon"><use href="#i-transfer"/></svg>Move between warehouses</a>
+            <a class="quick-btn" href="#/new"><svg class="icon"><use href="#i-plus"/></svg>Add a product</a>
+          </div>
+        </div>
       </div>
-    </section>
 
-    <section id="catalog" class="grid2">
-      <form id="form-product">
-        <h2>New product</h2>
-        <label>SKU <input name="sku" required maxlength="64"></label>
-        <label>Name <input name="name" required maxlength="255"></label>
-        <label>Description <input name="description"></label>
-        <label>Low-stock threshold <input name="low_stock_threshold" type="number" min="0" value="5" required></label>
-        <button type="submit">Create product</button>
-      </form>
-      <form id="form-warehouse">
-        <h2>New warehouse</h2>
-        <label>Code <input name="code" required maxlength="32"></label>
-        <label>Name <input name="name" required maxlength="255"></label>
-        <label>Location <input name="location"></label>
-        <button type="submit">Create warehouse</button>
-      </form>
-    </section>
-
-    <section id="movements">
-      <form id="form-movement">
-        <h2>Stock movement</h2>
-        <div class="row">
-          <label>Type
-            <select name="type">
-              <option value="incoming">Incoming</option>
-              <option value="outgoing">Outgoing</option>
-              <option value="adjustment">Adjustment</option>
-            </select>
-          </label>
-          <label>Product <select name="product_id" data-products required></select></label>
-          <label>Warehouse <select name="warehouse_id" data-warehouses required></select></label>
-          <label>Quantity <input name="quantity" type="number" step="1" required>
-            <small id="qty-hint">Positive number.</small></label>
-        </div>
-        <div class="row">
-          <label>Reason <input name="reason" placeholder="Required for adjustments"></label>
-          <label>Reference <input name="reference" maxlength="128"></label>
-        </div>
-        <button type="submit">Record movement</button>
-      </form>
-      <h3>Recent movements</h3>
-      <div class="table-wrap">
-        <table id="movements-table">
-          <thead><tr><th>When</th><th>Type</th><th>Product</th><th>Warehouse</th>
-            <th class="num">Change</th><th class="num">After</th><th>Reason / ref</th></tr></thead>
-          <tbody></tbody>
-        </table>
+      <div class="card">
+        <h2>Latest activity</h2>
+        <ul id="activity" class="activity"></ul>
       </div>
     </section>
 
-    <section id="reservations">
-      <form id="form-reservation">
-        <h2>Reserve stock</h2>
-        <div class="row">
-          <label>Order reference <input name="order_ref" required maxlength="128"></label>
-          <label>Warehouse <select name="warehouse_id" data-warehouses required></select></label>
-          <label>Idempotency key (optional) <input name="idempotency_key" maxlength="255"></label>
+    <!-- ============ STOCK ============ -->
+    <section class="view" data-view="stock" hidden>
+      <header class="page-head">
+        <h1>Stock</h1>
+        <p>How much of each product is in each warehouse.</p>
+      </header>
+      <div class="card">
+        <div class="toolbar">
+          <input id="stock-search" type="search" placeholder="Search products…" aria-label="Search products">
+          <select id="filter-warehouse" aria-label="Filter by warehouse"></select>
         </div>
+        <div class="table-wrap">
+          <table id="stock-table">
+            <thead><tr><th>Product</th><th>Warehouse</th><th class="num">In stock</th>
+              <th class="num">Reserved</th><th class="num">Available</th><th>Level</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="hint">“Available” is what you can still sell: in stock minus reserved.</p>
+      </div>
+    </section>
+
+    <!-- ============ RESERVE ============ -->
+    <section class="view" data-view="reserve" hidden>
+      <header class="page-head">
+        <h1>Reserve stock</h1>
+        <p>Set items aside for a customer order. You can cancel to put them back.</p>
+      </header>
+      <form id="form-reservation" class="card">
+        <div class="form-grid">
+          <label>Order name or number <input name="order_ref" required maxlength="128" placeholder="e.g. ORDER-1001"></label>
+          <label>Take stock from <select name="warehouse_id" data-warehouses required></select></label>
+        </div>
+        <h3>Items</h3>
         <div id="res-items"></div>
-        <div class="actions">
-          <button type="button" id="add-item" class="secondary">+ Add item</button>
-          <button type="submit">Reserve</button>
-        </div>
+        <button type="button" id="add-item" class="btn ghost">+ Add another item</button>
+        <details>
+          <summary>Advanced</summary>
+          <label>Idempotency key (prevents double-reserving if you retry)
+            <input name="idempotency_key" maxlength="255" placeholder="Optional"></label>
+        </details>
+        <button type="submit" class="btn primary big">Reserve stock</button>
       </form>
-      <h3>Reservations</h3>
-      <div class="table-wrap">
-        <table id="reservations-table">
-          <thead><tr><th>ID</th><th>Order</th><th>Warehouse</th><th>Items</th>
-            <th>Status</th><th></th></tr></thead>
-          <tbody></tbody>
-        </table>
+
+      <div class="card">
+        <h2>Your reservations</h2>
+        <div class="table-wrap">
+          <table id="reservations-table">
+            <thead><tr><th>#</th><th>Order</th><th>Warehouse</th><th>Items</th><th>Status</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
-    <section id="transfers">
-      <form id="form-transfer">
-        <h2>Transfer between warehouses</h2>
-        <div class="row">
-          <label>Product <select name="product_id" data-products required></select></label>
+    <!-- ============ TRANSFER ============ -->
+    <section class="view" data-view="transfer" hidden>
+      <header class="page-head">
+        <h1>Transfer stock</h1>
+        <p>Move products from one warehouse to another.</p>
+      </header>
+      <form id="form-transfer" class="card">
+        <label>Product <select name="product_id" data-products required></select></label>
+        <div class="route">
           <label>From <select name="from_warehouse_id" data-warehouses required></select></label>
+          <span class="route-arrow"><svg class="icon"><use href="#i-arrow"/></svg></span>
           <label>To <select name="to_warehouse_id" data-warehouses required></select></label>
-          <label>Quantity <input name="quantity" type="number" min="1" step="1" required></label>
         </div>
-        <label>Note <input name="note"></label>
-        <button type="submit">Transfer</button>
+        <div class="form-grid">
+          <label>How many? <input name="quantity" type="number" min="1" step="1" required>
+            <small id="transfer-hint"></small></label>
+          <label>Note (optional) <input name="note" placeholder="e.g. Restock the west coast"></label>
+        </div>
+        <button type="submit" class="btn primary big">Transfer stock</button>
+      </form>
+    </section>
+
+    <!-- ============ MOVEMENTS ============ -->
+    <section class="view" data-view="movements" hidden>
+      <header class="page-head">
+        <h1>Movements</h1>
+        <p>Record stock coming in, going out, or a count correction.</p>
+      </header>
+      <form id="form-movement" class="card">
+        <div class="choices" role="radiogroup" aria-label="Movement type">
+          <label class="choice"><input type="radio" name="type" value="incoming" checked>
+            <span><svg class="icon"><use href="#i-down"/></svg><b>Stock in</b><small>Delivery received</small></span></label>
+          <label class="choice"><input type="radio" name="type" value="outgoing">
+            <span><svg class="icon"><use href="#i-up"/></svg><b>Stock out</b><small>Sent or removed</small></span></label>
+          <label class="choice"><input type="radio" name="type" value="adjustment">
+            <span><svg class="icon"><use href="#i-edit"/></svg><b>Correction</b><small>Fix a miscount</small></span></label>
+        </div>
+        <div class="form-grid">
+          <label>Product <select name="product_id" data-products required></select></label>
+          <label>Warehouse <select name="warehouse_id" data-warehouses required></select></label>
+          <label><span id="qty-label">Quantity</span> <input name="quantity" type="number" step="1" required>
+            <small id="qty-hint"></small></label>
+          <label><span id="reason-label">Reason (optional)</span> <input name="reason" placeholder="e.g. Supplier delivery"></label>
+        </div>
+        <button type="submit" class="btn primary big">Save movement</button>
+      </form>
+
+      <div class="card">
+        <h2>History</h2>
+        <div class="table-wrap">
+          <table id="movements-table">
+            <thead><tr><th>When</th><th>Type</th><th>Product</th><th>Warehouse</th>
+              <th class="num">Change</th><th class="num">Now in stock</th><th>Note</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ADD NEW ============ -->
+    <section class="view" data-view="new" hidden>
+      <header class="page-head">
+        <h1>Add new</h1>
+        <p>Create a product to track, or a warehouse to store it in.</p>
+      </header>
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab active" data-tab="product" role="tab">Product</button>
+        <button type="button" class="tab" data-tab="warehouse" role="tab">Warehouse</button>
+      </div>
+      <form id="form-product" class="card" data-tabpanel="product">
+        <div class="form-grid">
+          <label>Product code (SKU) <input name="sku" required maxlength="64" placeholder="e.g. LAP-001"></label>
+          <label>Product name <input name="name" required maxlength="255" placeholder="e.g. Laptop 14&quot;"></label>
+          <label>Description (optional) <input name="description"></label>
+          <label>Warn me when available stock falls to
+            <input name="low_stock_threshold" type="number" min="0" value="5" required></label>
+        </div>
+        <button type="submit" class="btn primary big">Add product</button>
+      </form>
+      <form id="form-warehouse" class="card" data-tabpanel="warehouse" hidden>
+        <div class="form-grid">
+          <label>Warehouse code <input name="code" required maxlength="32" placeholder="e.g. WH-EAST"></label>
+          <label>Warehouse name <input name="name" required maxlength="255" placeholder="e.g. East Coast Hub"></label>
+          <label>Location (optional) <input name="location" placeholder="e.g. Newark, NJ"></label>
+        </div>
+        <button type="submit" class="btn primary big">Add warehouse</button>
       </form>
     </section>
   </main>
