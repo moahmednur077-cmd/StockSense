@@ -5,7 +5,7 @@ from fastapi import FastAPI
 from app import database
 from app.errors import DomainError, domain_error_handler
 from app.models import Base
-from app.routers import catalog, orders, stock
+from app.routers import catalog, dashboard, orders, stock
 
 
 @asynccontextmanager
@@ -24,6 +24,8 @@ app.add_exception_handler(DomainError, domain_error_handler)
 app.include_router(catalog.router)
 app.include_router(stock.router)
 app.include_router(orders.router)
+app.include_router(dashboard.router)
+app.mount("/dashboard/assets", dashboard.assets, name="dashboard-assets")
 
 
 @app.get("/health", tags=["Health"])
