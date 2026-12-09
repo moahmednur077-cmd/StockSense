@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# StockSense local database
+stocksense.db*
+*.db-wal
+*.db-shm
