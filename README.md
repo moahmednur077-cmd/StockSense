@@ -8,6 +8,7 @@ Backend inventory system for multiple warehouses, built with FastAPI and SQLite.
 - Overselling prevention under concurrent requests (database write locking, atomic conditional updates, CHECK constraints)
 - Warehouse transfers that keep quantities consistent
 - Low-stock alerts, idempotent reservations (`Idempotency-Key`), Swagger docs
+- Web dashboard at `/dashboard` (plain HTML/CSS/JS, no build step)
 
 ## Requirements
 
@@ -32,11 +33,27 @@ The API listens on <http://localhost:8000>. Tables are created automatically on 
 
 | URL | |
 |---|---|
+| <http://localhost:8000/dashboard> | Web dashboard |
 | <http://localhost:8000/docs> | Swagger UI |
 | <http://localhost:8000/redoc> | ReDoc |
 | <http://localhost:8000/openapi.json> | OpenAPI schema |
 
 The database is the file `stocksense.db` in the working directory. Set `STOCKSENSE_DB=/path/to/file.db` to change it. Delete the file to start over.
+
+## Dashboard
+
+Open <http://localhost:8000/dashboard> after starting the server. It talks to the same API and lets you:
+
+- view stock per product and warehouse (on hand, reserved, available), with filters
+- see low-stock alerts
+- create products and warehouses
+- record incoming, outgoing and adjustment movements and view recent history
+- reserve stock (several items, optional idempotency key) and cancel active reservations
+- transfer stock between warehouses
+
+Success and error messages from the API (for example "insufficient available stock ...") appear as notices at the top right. Run `python seed_data.py` first to have sample data to look at.
+
+The files are in `app/static/dashboard/` (`index.html`, `style.css`, `app.js`).
 
 ## Test
 
@@ -83,7 +100,8 @@ curl -s -X POST localhost:8000/reservations \
 ```
 app/
   main.py  config.py  database.py  models.py  schemas.py  errors.py
-  routers/   catalog.py  stock.py  orders.py
+  routers/   catalog.py  stock.py  orders.py  dashboard.py
+  static/dashboard/   index.html  style.css  app.js
   services/  inventory.py  reservations.py  transfers.py
 tests/
 docs/

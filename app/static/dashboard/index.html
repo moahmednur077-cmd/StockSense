@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StockSense Dashboard</title>
+  <link rel="stylesheet" href="/dashboard/assets/style.css">
+</head>
+<body>
+  <header>
+    <h1>StockSense</h1>
+    <nav>
+      <a href="#alerts">Alerts</a>
+      <a href="#stock">Stock</a>
+      <a href="#catalog">Create</a>
+      <a href="#movements">Movements</a>
+      <a href="#reservations">Reservations</a>
+      <a href="#transfers">Transfers</a>
+      <a href="/docs" target="_blank" rel="noopener">API docs</a>
+    </nav>
+  </header>
+
+  <div id="messages" aria-live="polite"></div>
+
+  <main>
+    <section id="alerts">
+      <h2>Low-stock alerts <button type="button" class="link" data-refresh>Refresh</button></h2>
+      <div id="alerts-body"></div>
+    </section>
+
+    <section id="stock">
+      <h2>Stock levels</h2>
+      <div class="filters">
+        <label>Product <select id="filter-product"></select></label>
+        <label>Warehouse <select id="filter-warehouse"></select></label>
+      </div>
+      <div class="table-wrap">
+        <table id="stock-table">
+          <thead><tr><th>Product</th><th>Warehouse</th><th class="num">On hand</th>
+            <th class="num">Reserved</th><th class="num">Available</th><th>Status</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="catalog" class="grid2">
+      <form id="form-product">
+        <h2>New product</h2>
+        <label>SKU <input name="sku" required maxlength="64"></label>
+        <label>Name <input name="name" required maxlength="255"></label>
+        <label>Description <input name="description"></label>
+        <label>Low-stock threshold <input name="low_stock_threshold" type="number" min="0" value="5" required></label>
+        <button type="submit">Create product</button>
+      </form>
+      <form id="form-warehouse">
+        <h2>New warehouse</h2>
+        <label>Code <input name="code" required maxlength="32"></label>
+        <label>Name <input name="name" required maxlength="255"></label>
+        <label>Location <input name="location"></label>
+        <button type="submit">Create warehouse</button>
+      </form>
+    </section>
+
+    <section id="movements">
+      <form id="form-movement">
+        <h2>Stock movement</h2>
+        <div class="row">
+          <label>Type
+            <select name="type">
+              <option value="incoming">Incoming</option>
+              <option value="outgoing">Outgoing</option>
+              <option value="adjustment">Adjustment</option>
+            </select>
+          </label>
+          <label>Product <select name="product_id" data-products required></select></label>
+          <label>Warehouse <select name="warehouse_id" data-warehouses required></select></label>
+          <label>Quantity <input name="quantity" type="number" step="1" required>
+            <small id="qty-hint">Positive number.</small></label>
+        </div>
+        <div class="row">
+          <label>Reason <input name="reason" placeholder="Required for adjustments"></label>
+          <label>Reference <input name="reference" maxlength="128"></label>
+        </div>
+        <button type="submit">Record movement</button>
+      </form>
+      <h3>Recent movements</h3>
+      <div class="table-wrap">
+        <table id="movements-table">
+          <thead><tr><th>When</th><th>Type</th><th>Product</th><th>Warehouse</th>
+            <th class="num">Change</th><th class="num">After</th><th>Reason / ref</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="reservations">
+      <form id="form-reservation">
+        <h2>Reserve stock</h2>
+        <div class="row">
+          <label>Order reference <input name="order_ref" required maxlength="128"></label>
+          <label>Warehouse <select name="warehouse_id" data-warehouses required></select></label>
+          <label>Idempotency key (optional) <input name="idempotency_key" maxlength="255"></label>
+        </div>
+        <div id="res-items"></div>
+        <div class="actions">
+          <button type="button" id="add-item" class="secondary">+ Add item</button>
+          <button type="submit">Reserve</button>
+        </div>
+      </form>
+      <h3>Reservations</h3>
+      <div class="table-wrap">
+        <table id="reservations-table">
+          <thead><tr><th>ID</th><th>Order</th><th>Warehouse</th><th>Items</th>
+            <th>Status</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="transfers">
+      <form id="form-transfer">
+        <h2>Transfer between warehouses</h2>
+        <div class="row">
+          <label>Product <select name="product_id" data-products required></select></label>
+          <label>From <select name="from_warehouse_id" data-warehouses required></select></label>
+          <label>To <select name="to_warehouse_id" data-warehouses required></select></label>
+          <label>Quantity <input name="quantity" type="number" min="1" step="1" required></label>
+        </div>
+        <label>Note <input name="note"></label>
+        <button type="submit">Transfer</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="/dashboard/assets/app.js"></script>
+</body>
+</html>
